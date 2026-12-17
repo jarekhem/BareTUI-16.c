@@ -82,13 +82,13 @@ bool vga_is_running(void)
     return is_running;
 }
 
-void vga_draw_char(uint8_t x, uint8_t y, unsigned char ch, uint8_t attr)
+void vga_draw_char(uint8_t x, uint8_t y, char ch, uint8_t attr)
 {
     assert(x < 80 && y < 25);
 
     uint16_t offset = (uint16_t)(y * 80) + x;
     vga_lock();
-    vga_buffer[offset].character = ch;
+    vga_buffer[offset].character = (unsigned char)ch;
     vga_buffer[offset].attribute = attr;
     vga_unlock();
 }
@@ -103,9 +103,27 @@ static uint16_t translate_key(SDL_Keycode sym)
     case SDLK_LEFT: return TUI_KEY_LEFT;
     case SDLK_RIGHT: return TUI_KEY_RIGHT;
     case SDLK_ESCAPE: return TUI_KEY_ESC;
+    case SDLK_BACKSPACE: return TUI_KEY_BACKSPACE;
     case SDLK_RETURN: return TUI_KEY_ENTER;
     case SDLK_TAB: return TUI_KEY_TAB;
     case SDLK_SPACE: return TUI_KEY_SPACE;
+    case SDLK_PAGEUP: return TUI_KEY_PGUP;
+    case SDLK_PAGEDOWN: return TUI_KEY_PGDN;
+    case SDLK_HOME: return TUI_KEY_HOME;
+    case SDLK_END: return TUI_KEY_END;
+    case SDLK_DELETE: return TUI_KEY_DEL;
+    case SDLK_F1: return TUI_KEY_F1;
+    case SDLK_F2: return TUI_KEY_F2;
+    case SDLK_F3: return TUI_KEY_F3;
+    case SDLK_F4: return TUI_KEY_F4;
+    case SDLK_F5: return TUI_KEY_F5;
+    case SDLK_F6: return TUI_KEY_F6;
+    case SDLK_F7: return TUI_KEY_F7;
+    case SDLK_F8: return TUI_KEY_F8;
+    case SDLK_F9: return TUI_KEY_F9;
+    case SDLK_F10: return TUI_KEY_F10;
+    case SDLK_KP_PLUS: return (uint16_t)'+';
+    case SDLK_KP_MINUS: return (uint16_t)'-';
     default:
         /* Return standard ASCII if printable */
         if (sym >= 32 && sym <= 126) return (uint16_t)sym;

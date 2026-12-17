@@ -3,34 +3,17 @@ cmake_minimum_required(VERSION 3.15)
 set(PROJECT_NAME BareTUI-16-C)
 project(${PROJECT_NAME} C)
 
-# Core files
-add_library(${PROJECT_NAME} OBJECT
-        src/Widget.c
-        src/Screen.c
-        src/Engine.c
+include("${CMAKE_CURRENT_LIST_DIR}/sources.cmake")
+
+add_library(${PROJECT_NAME} OBJECT ${BARETUI_C_SOURCES})
+
+target_include_directories(${PROJECT_NAME} PUBLIC "${BARETUI_INCLUDE_DIR}")
+
+set_target_properties(${PROJECT_NAME} PROPERTIES
+        C_STANDARD 99
+        C_STANDARD_REQUIRED ON
+        C_EXTENSIONS OFF
 )
-
-# Widgets
-target_sources(${PROJECT_NAME} PRIVATE
-        src/Widgets/Label.c
-        src/Widgets/Checkbox.c
-        src/Widgets/RadioButton.c
-
-        src/Widgets/VLine.c
-        src/Widgets/HLine.c
-        src/Widgets/Button.c
-)
-
-# Containers
-target_sources(${PROJECT_NAME} PRIVATE
-        src/Containers/Container.c
-        src/Containers/Panel.c
-        src/Containers/ColumnGroup.c
-        src/Containers/ViewFlipper.c
-        src/Containers/TabContainer.c
-)
-
-target_include_directories(${PROJECT_NAME} PUBLIC inc)
 
 function(define_filename_macro target)
     get_target_property(sources ${target} SOURCES)

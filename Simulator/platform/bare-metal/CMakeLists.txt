@@ -26,8 +26,9 @@ target_link_libraries(${TARGET_NAME}-common PUBLIC
         ${PROJECT_NAME}-SIM
 )
 
-# Inject the custom assert.h into the core engine libraries when building for bare metal
+# Inject the custom TUI config (and assert.h for simulator) into the core engine libraries when building for bare metal
 target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/inc)
+target_compile_definitions(${PROJECT_NAME} PRIVATE TUI_USE_USER_CONFIG)
 target_include_directories(${PROJECT_NAME}-SIM PRIVATE ${CMAKE_CURRENT_LIST_DIR}/inc)
 
 define_filename_macro(${TARGET_NAME}-common)

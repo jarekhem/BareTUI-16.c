@@ -1,15 +1,14 @@
 #include "TUI/Engine.h"
+#include "TUI/Config.h"
 
-#include <assert.h>
 #include <stddef.h>
-#include <string.h>
 
 TUI_Engine tuiEngine;
 
 void TUI_Engine_init(TUI_VramFlushFunc flushFunc, void* frontendHeap)
 {
-    assert(flushFunc != NULL);
-    assert(frontendHeap != NULL);
+    TUI_ASSERT(flushFunc != NULL);
+    TUI_ASSERT(frontendHeap != NULL);
 
     tuiEngine.flushFunc = flushFunc;
     tuiEngine.frontendHeap = frontendHeap;
@@ -27,7 +26,7 @@ void TUI_Engine_init(TUI_VramFlushFunc flushFunc, void* frontendHeap)
 
 void TUI_Engine_changeScreen(TUI_ScreenFactory factory)
 {
-    assert(factory != NULL);
+    TUI_ASSERT(factory != NULL);
 
     if (tuiEngine.navDepth == 0)
     {
@@ -41,8 +40,8 @@ void TUI_Engine_changeScreen(TUI_ScreenFactory factory)
 
 void TUI_Engine_pushScreen(TUI_ScreenFactory factory)
 {
-    assert(factory != NULL);
-    assert(tuiEngine.navDepth < TUI_MAX_NAV_DEPTH);
+    TUI_ASSERT(factory != NULL);
+    TUI_ASSERT(tuiEngine.navDepth < TUI_MAX_NAV_DEPTH);
 
     if (tuiEngine.navDepth > 0)
     {
@@ -188,10 +187,10 @@ static void TUI_Engine_processTransition(void)
     }
 
     TUI_NavEntry* entry = &tuiEngine.navStack[tuiEngine.navDepth - 1];
-    assert(entry->factory != NULL);
+    TUI_ASSERT(entry->factory != NULL);
 
     TUI_Screen* new_screen = entry->factory(tuiEngine.frontendHeap);
-    assert(new_screen != NULL);
+    TUI_ASSERT(new_screen != NULL);
 
     tuiEngine.activeScreen = new_screen;
 

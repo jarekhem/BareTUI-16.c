@@ -1,14 +1,12 @@
 #include "TUI/Containers/TabContainer.h"
+#include "TUI/Config.h"
 #include "TUI/Engine.h"
-
-#include <assert.h>
-#include <string.h>
 
 #define TITLE_MAX_LEN   16
 
 static void TabContainer_Render(TUI_Widget* self, uint16_t* lineBuffer, uint8_t y, uint8_t clipStartX, uint8_t clipEndX)
 {
-    assert(self);
+    TUI_ASSERT(self);
     TUI_Containers_TabContainer* tab = (TUI_Containers_TabContainer*)self;
 
     uint8_t abs_y = TUI_Widget_getAbsoluteY(self);
@@ -32,7 +30,7 @@ static void TabContainer_Render(TUI_Widget* self, uint16_t* lineBuffer, uint8_t 
         for (int i = 0; i < tab->tab_count; i++)
         {
             const char* title = tab->tab_titles[i];
-            int len = (int)strnlen(title, TITLE_MAX_LEN);
+            int len = (int)TUI_STRNLEN(title, TITLE_MAX_LEN);
             uint16_t attr = (i == tab->active_tab) ? ((uint16_t)tab->active_attr << 8) : bg_color;
 
             // Draw padding before title
@@ -73,8 +71,8 @@ static void TabContainer_Render(TUI_Widget* self, uint16_t* lineBuffer, uint8_t 
 
 static bool TabContainer_HandleEvent(TUI_Widget* self, const TUI_Event* event)
 {
-    assert(self);
-    assert(event);
+    TUI_ASSERT(self);
+    TUI_ASSERT(event);
     TUI_Containers_TabContainer* tab = (TUI_Containers_TabContainer*)self;
 
     /* Synchronize active tab if focus was restored directly to a child inside a specific tab */
@@ -126,7 +124,7 @@ static bool TabContainer_HandleEvent(TUI_Widget* self, const TUI_Event* event)
 
 void TUI_Containers_TabContainer_init(TUI_Containers_TabContainer* tab, uint8_t x, uint8_t y, uint8_t w, uint8_t h, uint8_t header_attr, uint8_t active_attr)
 {
-    assert(tab);
+    TUI_ASSERT(tab);
     TUI_Containers_Container_init(&tab->base, x, y, w, h);
 
     // TabContainer is inherently focusable as it manages child tabs
@@ -143,9 +141,9 @@ void TUI_Containers_TabContainer_init(TUI_Containers_TabContainer* tab, uint8_t 
 
 void TUI_Containers_TabContainer_addTab(TUI_Containers_TabContainer* tab, const char* title, TUI_Widget* content)
 {
-    assert(tab);
-    assert(title);
-    assert(content);
+    TUI_ASSERT(tab);
+    TUI_ASSERT(title);
+    TUI_ASSERT(content);
 
     if (tab->tab_count < MAX_TABS)
     {
@@ -171,7 +169,7 @@ void TUI_Containers_TabContainer_addTab(TUI_Containers_TabContainer* tab, const 
 
 void TUI_Containers_TabContainer_setActiveTab(TUI_Containers_TabContainer* tab, int index)
 {
-    assert(tab);
+    TUI_ASSERT(tab);
     if (index >= 0 && index < tab->tab_count && index != tab->active_tab)
     {
         if (tab->active_tab >= 0)

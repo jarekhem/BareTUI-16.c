@@ -1,13 +1,12 @@
 #include "TUI/Containers/Panel.h"
-
-#include <assert.h>
+#include "TUI/Config.h"
 
 #include "TUI/Containers/Container.h"
 #include "TUI/Widget.h"
 
 static void Panel_Render(TUI_Widget* self, uint16_t* lineBuffer, uint8_t y, uint8_t clipStartX, uint8_t clipEndX)
 {
-    assert(self);
+    TUI_ASSERT(self);
 
     TUI_Containers_Panel* panel = (TUI_Containers_Panel*)self;
 
@@ -53,7 +52,7 @@ static void Panel_Render(TUI_Widget* self, uint16_t* lineBuffer, uint8_t y, uint
 
 void TUI_Containers_Panel_init(TUI_Containers_Panel* panel, uint8_t x, uint8_t y, uint8_t width, uint8_t height, uint8_t bg_attr, uint8_t border_attr)
 {
-    assert(panel);
+    TUI_ASSERT(panel);
 
     TUI_Containers_Container_init(&panel->base, x, y, width, height);
 

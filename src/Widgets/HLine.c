@@ -1,5 +1,5 @@
 #include "TUI/Widgets/HLine.h"
-#include <assert.h>
+#include "TUI/Config.h"
 
 static void TUI_HLine_Render(TUI_Widget* self, uint16_t* lineBuffer, uint8_t y, uint8_t clipStartX, uint8_t clipEndX)
 {
@@ -27,7 +27,7 @@ static void TUI_HLine_Render(TUI_Widget* self, uint16_t* lineBuffer, uint8_t y, 
 
 void TUI_Widgets_HLine_init(TUI_Widgets_HLine* hline, uint8_t x, uint8_t y, uint8_t w, unsigned char left, unsigned char middle, unsigned char right, uint8_t attr)
 {
-    assert(hline);
+    TUI_ASSERT(hline);
     TUI_Widget_init(&hline->base, x, y, w, 1, false);
     hline->base.render = TUI_HLine_Render;
 

@@ -1,6 +1,5 @@
 #include "TUI/Widgets/Checkbox.h"
-
-#include <assert.h>
+#include "TUI/Config.h"
 
 static void Checkbox_Render(TUI_Widget* self, uint16_t* lineBuffer, uint8_t y, uint8_t clipStartX, uint8_t clipEndX)
 {
@@ -48,8 +47,8 @@ static void Checkbox_Render(TUI_Widget* self, uint16_t* lineBuffer, uint8_t y, u
 
 static bool Checkbox_HandleEvent(TUI_Widget* self, const TUI_Event* event)
 {
-    assert(self);
-    assert(event);
+    TUI_ASSERT(self);
+    TUI_ASSERT(event);
 
     TUI_Widgets_Checkbox* cb = (TUI_Widgets_Checkbox*)self;
 
@@ -78,7 +77,7 @@ static bool Checkbox_HandleEvent(TUI_Widget* self, const TUI_Event* event)
 
 void TUI_Widgets_Checkbox_init(TUI_Widgets_Checkbox* cb, int16_t x, int16_t y, uint16_t w, const char* text, bool* value_ref, uint8_t normal_attr, uint8_t focused_attr)
 {
-    assert(cb);
+    TUI_ASSERT(cb);
 
     TUI_Widget_init(&cb->base, x, y, w, 1, true); /* Checkboxes are interactive */
     cb->base.render = Checkbox_Render;

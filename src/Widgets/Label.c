@@ -1,10 +1,9 @@
 #include "TUI/Widgets/Label.h"
-
-#include <assert.h>
+#include "TUI/Config.h"
 
 static void Label_Render(TUI_Widget* self, uint16_t* lineBuffer, uint8_t y, uint8_t clipStartX, uint8_t clipEndX)
 {
-    assert(self);
+    TUI_ASSERT(self);
     (void)y;
 
     TUI_Widgets_Label* lbl = (TUI_Widgets_Label*)self;
@@ -42,7 +41,7 @@ static void Label_Render(TUI_Widget* self, uint16_t* lineBuffer, uint8_t y, uint
 
 void TUI_Widgets_Label_setAttr(TUI_Widgets_Label* lbl, uint8_t attr)
 {
-    assert(lbl);
+    TUI_ASSERT(lbl);
     if (lbl->attr != attr)
     {
         lbl->attr = attr;
@@ -52,7 +51,7 @@ void TUI_Widgets_Label_setAttr(TUI_Widgets_Label* lbl, uint8_t attr)
 
 void TUI_Widgets_Label_init(TUI_Widgets_Label* lbl, uint8_t x, uint8_t y, uint8_t w, const char* text, uint8_t attr)
 {
-    assert(lbl);
+    TUI_ASSERT(lbl);
 
     TUI_Widget_init(&lbl->base, x, y, w, 1, false);
     lbl->base.render = Label_Render;

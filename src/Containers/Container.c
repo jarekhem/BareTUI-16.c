@@ -1,13 +1,13 @@
 #include "TUI/Containers/Container.h"
+#include "TUI/Config.h"
 #include "TUI/Engine.h"
 
-#include <assert.h>
 #include <stdbool.h>
 #include <stddef.h>
 
 void TUI_Containers_Container_render(TUI_Widget* self, uint16_t* lineBuffer, uint8_t y, uint8_t clipStartX, uint8_t clipEndX)
 {
-    assert(self);
+    TUI_ASSERT(self);
 
     TUI_Containers_Container* c = (TUI_Containers_Container*)self;
     uint8_t base_x = TUI_Widget_getAbsoluteX(self);
@@ -40,7 +40,7 @@ void TUI_Containers_Container_render(TUI_Widget* self, uint16_t* lineBuffer, uin
 
 void TUI_Containers_Container_init(TUI_Containers_Container* c, uint8_t x, uint8_t y, uint8_t w, uint8_t h)
 {
-    assert(c);
+    TUI_ASSERT(c);
 
     TUI_Widget_init(&c->base, x, y, w, h, false);
     c->base.is_container = true;
@@ -52,8 +52,8 @@ void TUI_Containers_Container_init(TUI_Containers_Container* c, uint8_t x, uint8
 
 void TUI_Containers_Container_add(TUI_Containers_Container* c, TUI_Widget* child)
 {
-    assert(c);
-    assert(child);
+    TUI_ASSERT(c);
+    TUI_ASSERT(child);
 
     child->parent = (TUI_Widget*)c;
     child->next_sibling = NULL;
@@ -95,7 +95,7 @@ void TUI_Containers_Container_add(TUI_Containers_Container* c, TUI_Widget* child
 
 void TUI_Containers_Container_setFocus(TUI_Containers_Container* c, TUI_Widget* child)
 {
-    assert(c);
+    TUI_ASSERT(c);
     c->focused_child = child;
     TUI_Engine_setFocus(child != NULL ? child : (TUI_Widget*)c);
 }

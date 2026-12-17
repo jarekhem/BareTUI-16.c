@@ -1,6 +1,6 @@
 #include "TUI/Widgets/RadioButton.h"
+#include "TUI/Config.h"
 
-#include <assert.h>
 #include <stddef.h>
 
 
@@ -51,7 +51,7 @@ static void RadioButton_Render(TUI_Widget* self, uint16_t* lineBuffer, uint8_t y
 
 static bool RadioButton_HandleEvent(TUI_Widget* self, const TUI_Event* event)
 {
-    assert(self);
+    TUI_ASSERT(self);
 
     TUI_Widgets_RadioButton* rb = (TUI_Widgets_RadioButton*)self;
 
@@ -82,7 +82,7 @@ static bool RadioButton_HandleEvent(TUI_Widget* self, const TUI_Event* event)
 
 void TUI_Widgets_RadioButton_init(TUI_Widgets_RadioButton* rb, int16_t x, int16_t y, uint16_t w, const char* text, int* shared_value, int my_value, uint8_t normal_attr, uint8_t focused_attr)
 {
-    assert(rb);
+    TUI_ASSERT(rb);
 
     TUI_Widget_init(&rb->base, x, y, w, 1, true);
     rb->base.render = RadioButton_Render;

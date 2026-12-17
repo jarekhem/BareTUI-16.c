@@ -1,13 +1,13 @@
 #include "TUI/Containers/ViewFlipper.h"
+#include "TUI/Config.h"
 #include "TUI/Engine.h"
 
-#include <assert.h>
 #include <stddef.h>
 
 static bool ViewFlipper_HandleEvent(TUI_Widget* self, const TUI_Event* event)
 {
-    assert(self);
-    assert(event);
+    TUI_ASSERT(self);
+    TUI_ASSERT(event);
 
     TUI_Containers_ViewFlipper* flipper = (TUI_Containers_ViewFlipper*)self;
 
@@ -43,7 +43,7 @@ static bool ViewFlipper_HandleEvent(TUI_Widget* self, const TUI_Event* event)
 
 void TUI_Containers_ViewFlipper_init(TUI_Containers_ViewFlipper* flipper, uint8_t x, uint8_t y, uint8_t w, uint8_t h)
 {
-    assert(flipper);
+    TUI_ASSERT(flipper);
     TUI_Containers_Container_init(&flipper->base, x, y, w, h);
     flipper->base.base.focusable = true;
     flipper->base.base.handle_event = ViewFlipper_HandleEvent;
@@ -52,7 +52,7 @@ void TUI_Containers_ViewFlipper_init(TUI_Containers_ViewFlipper* flipper, uint8_
 
 void TUI_Containers_ViewFlipper_setActive(TUI_Containers_ViewFlipper* flipper, int index)
 {
-    assert(flipper);
+    TUI_ASSERT(flipper);
     
     if (flipper->active_index == index) return;
     

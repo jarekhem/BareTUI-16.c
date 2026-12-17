@@ -1,11 +1,11 @@
 #include "TUI/Widget.h"
+#include "TUI/Config.h"
 
-#include <assert.h>
 #include <stddef.h>
 
 void TUI_Widget_init(TUI_Widget* d, uint8_t x, uint8_t y, uint8_t w, uint8_t h, bool focusable)
 {
-    assert(d);
+    TUI_ASSERT(d);
 
     d->x = x;
     d->y = y;
@@ -26,7 +26,7 @@ void TUI_Widget_init(TUI_Widget* d, uint8_t x, uint8_t y, uint8_t w, uint8_t h, 
 
 void TUI_Widget_invalidate(TUI_Widget* d)
 {
-    assert(d);
+    TUI_ASSERT(d);
 
     TUI_Engine_invalidateArea(TUI_Widget_getAbsoluteX(d), TUI_Widget_getAbsoluteY(d), d->width, d->height);
 }

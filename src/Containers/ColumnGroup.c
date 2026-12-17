@@ -1,14 +1,14 @@
 #include "TUI/Containers/ColumnGroup.h"
+#include "TUI/Config.h"
 #include "TUI/Containers/Container.h"
 #include "TUI/Engine.h"
 
-#include <assert.h>
 #include <stddef.h>
 
 static bool ColumnGroup_HandleEvent(TUI_Widget* self, const TUI_Event* event)
 {
-    assert(self);
-    assert(event);
+    TUI_ASSERT(self);
+    TUI_ASSERT(event);
 
     TUI_Containers_ColumnGroup* col = (TUI_Containers_ColumnGroup*)self;
     TUI_Containers_Container* container = &col->base;
@@ -102,7 +102,7 @@ static bool ColumnGroup_HandleEvent(TUI_Widget* self, const TUI_Event* event)
 
 void TUI_Containers_ColumnGroup_init(TUI_Containers_ColumnGroup* col, uint8_t x, uint8_t y, uint8_t w, uint8_t h)
 {
-    assert(col);
+    TUI_ASSERT(col);
 
     TUI_Containers_Container_init(&col->base, x, y, w, h);
     col->base.base.focusable = true;
@@ -112,8 +112,8 @@ void TUI_Containers_ColumnGroup_init(TUI_Containers_ColumnGroup* col, uint8_t x,
 
 bool TUI_Containers_ColumnGroup_addItem(TUI_Containers_ColumnGroup* col, TUI_Widget* item)
 {
-    assert(col);
-    assert(item);
+    TUI_ASSERT(col);
+    TUI_ASSERT(item);
 
     TUI_Containers_Container_add(&col->base, item);
     return true;
